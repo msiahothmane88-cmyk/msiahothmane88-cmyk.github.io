@@ -112,22 +112,3 @@ if ('serviceWorker' in navigator) {
       .catch(error => console.warn('Offline support could not be initialized:', error));
   }, { once: true });
 }
-
-// Safari may hand text/vcard directly to a native viewer. A local file Blob keeps
-// the .vcf download consistent across browsers, including when the site is offline.
-let contactFileURL;
-fetch('./othmane-elmsiah.vcf')
-  .then(response => {
-    if (!response.ok) throw new Error('Contact file unavailable');
-    return response.text();
-  })
-  .then(text => { contactFileURL = URL.createObjectURL(new Blob([text], { type: 'application/octet-stream' })); })
-  .catch(() => {}); // Keep the ordinary .vcf link as a native fallback.
-document.querySelectorAll('a[download="Othmane-Elmsiah.vcf"]').forEach(link => {
-  link.addEventListener('click', () => {
-    if (!contactFileURL) return;
-    const original = link.href;
-    link.href = contactFileURL;
-    setTimeout(() => { link.href = original; }, 0);
-  });
-});

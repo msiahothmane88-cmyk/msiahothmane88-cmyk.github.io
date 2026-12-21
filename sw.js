@@ -1,5 +1,5 @@
 /* A versioned, self-contained offline snapshot. Bump VERSION when site files change. */
-const VERSION = '2026-12-21-pwa-1';
+const VERSION = '2026-12-21-pwa-2';
 const PREFIX = 'othmane-nfc-';
 const CACHE = PREFIX + VERSION;
 const ROOT = new URL('./', self.location.href);
@@ -13,9 +13,12 @@ const ASSETS = [
 ];
 self.addEventListener('install', event => {
   // All-or-nothing installation: a failed asset prevents an incomplete offline version.
-  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(
-    ASSETS.map(path => new Request(new URL(path, ROOT), { cache: 'reload' }))
-  )));
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE);
+    await cache.addAll(ASSETS.map(path => new Request(new URL(path, ROOT), { cache: 'reload' })));
+    // The new complete snapshot is ready for subsequent visits, even if an older tab remains open.
+    await self.skipWaiting();
+  })());
 });
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
@@ -35,7 +38,17 @@ self.addEventListener('fetch', event => {
     const cache = await caches.open(CACHE);
     // Keep a consistent snapshot of HTML, scripts and styles across online/offline loads.
     const response = await cache.match(key);
-    if (response) return response;
-    return fetch(event.request);
+    const result = response || await fetch(event.request);
+    if (url.pathname === new URL('othmane-elmsiah.vcf', ROOT).pathname) {
+      // Advertise a contact, never a generic binary attachment. iOS can hand this
+      // to its native contact preview; Android uses its registered vCard handler.
+      const headers = new Headers(result.headers);
+      headers.delete('Content-Encoding');
+      headers.delete('Content-Length');
+      headers.set('Content-Type', 'text/vcard; charset=utf-8');
+      headers.set('Content-Disposition', 'inline; filename="Othmane-Elmsiah.vcf"');
+      return new Response(result.body, { status: result.status, statusText: result.statusText, headers });
+    }
+    return result;
   })());
 });
