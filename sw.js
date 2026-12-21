@@ -1,11 +1,10 @@
 /* A versioned, self-contained offline snapshot. Bump VERSION when site files change. */
-const VERSION = '2026-12-21-pwa-3';
+const VERSION = '2026-12-21-pwa-4';
 const PREFIX = 'othmane-nfc-';
 const CACHE = PREFIX + VERSION;
 const ROOT = new URL('./', self.location.href);
 const ASSETS = [
   './', './index.html', './styles.css', './script.js', './manifest.webmanifest',
-  './othmane-elmsiah.vcf',
   './assets/kanit-300.woff2', './assets/kanit-500.woff2', './assets/kanit-900.woff2',
   './assets/geist-latin.woff2', './assets/othmane-avatar.webp', './assets/othmane-avatar.png',
   './assets/whatsapp-official.svg',
@@ -31,6 +30,11 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
   if (event.request.method !== 'GET' || url.origin !== ROOT.origin || !url.pathname.startsWith(ROOT.pathname)) return;
+  // An old bookmark or previous cached page must not trigger a legacy file download.
+  if (url.pathname === new URL('othmane-elmsiah.vcf', ROOT).pathname) {
+    event.respondWith(Promise.resolve(Response.redirect(new URL('?contact=dialer', ROOT).href, 302)));
+    return;
+  }
   const pagePath = url.pathname === ROOT.pathname || url.pathname === new URL('index.html', ROOT).pathname;
   const key = pagePath ? ROOT.href : url.origin + url.pathname;
   const essential = ASSETS.some(path => new URL(path, ROOT).href === key);
@@ -40,16 +44,6 @@ self.addEventListener('fetch', event => {
     // Keep a consistent snapshot of HTML, scripts and styles across online/offline loads.
     const response = await cache.match(key);
     const result = response || await fetch(event.request);
-    if (url.pathname === new URL('othmane-elmsiah.vcf', ROOT).pathname) {
-      // Advertise a contact, never a generic binary attachment. iOS can hand this
-      // to its native contact preview; Android uses its registered vCard handler.
-      const headers = new Headers(result.headers);
-      headers.delete('Content-Encoding');
-      headers.delete('Content-Length');
-      headers.set('Content-Type', 'text/vcard; charset=utf-8');
-      headers.set('Content-Disposition', 'inline; filename="Othmane-Elmsiah.vcf"');
-      return new Response(result.body, { status: result.status, statusText: result.statusText, headers });
-    }
     return result;
   })());
 });
