@@ -492,14 +492,3 @@ footer h2 { font-weight: 500; font-size: clamp(2rem,5vw,4rem); line-height: 1.2;
   aspect-ratio: 1 / 1;
   transform: none;
 }
-
-/* A cached, user-controlled dialer fallback; no automatic external navigation. */
-.contact-dialer { margin: auto; width: min(420px,calc(100% - 40px)); max-height: calc(100svh - 40px); overflow: auto; padding: 28px; color: #d7e2ea; background: linear-gradient(140deg,#142439,#0c0c0c); border: 1px solid #60738c; border-radius: 28px; }
-.contact-dialer:not([open]) { display: none; }
-.contact-dialer::backdrop { background: #000b; backdrop-filter: blur(6px); }
-.contact-dialer h2 { font-size: 1.75rem; font-weight: 500; line-height: 1.2; }
-.contact-number { color: #bbd9ff; font-size: 1.2rem; margin: 14px 0; }
-.contact-dialer p { line-height: 1.55; }
-.contact-dialer .contact-btn { display: flex; justify-content: center; width: 100%; margin-top: 24px; }
-.contact-dialog-close { display: block; width: 100%; min-height: 44px; padding: 12px; margin-top: 10px; background: transparent; border: 0; border-radius: 999px; color: #bbd9ff; font: inherit; cursor: pointer; }
-.contact-dialog-close:focus-visible { outline: 3px solid #bbd9ff; outline-offset: 2px; }

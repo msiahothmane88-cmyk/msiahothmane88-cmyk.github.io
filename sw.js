@@ -1,5 +1,5 @@
 /* A versioned, self-contained offline snapshot. Bump VERSION when site files change. */
-const VERSION = '2026-12-21-pwa-4';
+const VERSION = '2026-12-21-pwa-5';
 const PREFIX = 'othmane-nfc-';
 const CACHE = PREFIX + VERSION;
 const ROOT = new URL('./', self.location.href);
@@ -30,9 +30,9 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
   if (event.request.method !== 'GET' || url.origin !== ROOT.origin || !url.pathname.startsWith(ROOT.pathname)) return;
-  // An old bookmark or previous cached page must not trigger a legacy file download.
+  // Retired contact-file links return to the homepage; there is no downloadable contact file.
   if (url.pathname === new URL('othmane-elmsiah.vcf', ROOT).pathname) {
-    event.respondWith(Promise.resolve(Response.redirect(new URL('?contact=dialer', ROOT).href, 302)));
+    event.respondWith(Promise.resolve(Response.redirect(ROOT.href, 302)));
     return;
   }
   const pagePath = url.pathname === ROOT.pathname || url.pathname === new URL('index.html', ROOT).pathname;

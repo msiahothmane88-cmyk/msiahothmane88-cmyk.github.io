@@ -112,31 +112,3 @@ if ('serviceWorker' in navigator) {
       .catch(error => console.warn('Offline support could not be initialized:', error));
   }, { once: true });
 }
-
-
-// tel: is the baseline action. Chrome only accepts HTTP(S) browser fallback URLs,
-// so a rejected editor intent returns to a cached dialog with a user-tapped tel link.
-const dialerFallbackVisit = new URL(location.href).searchParams.get('contact') === 'dialer';
-const androidChrome = /Android/i.test(navigator.userAgent)
-  && /(?:Chrome|Chromium)\//i.test(navigator.userAgent)
-  && !/; wv\)/i.test(navigator.userAgent);
-if (androidChrome && !dialerFallbackVisit) {
-  const fallback = new URL('./', document.baseURI);
-  fallback.searchParams.set('contact', 'dialer');
-  const parts = [
-    'action=android.intent.action.INSERT',
-    'type=vnd.android.cursor.dir/contact',
-    'S.name=' + encodeURIComponent('Othmane Elmsiah'),
-    'S.phone=' + encodeURIComponent('+212671862817'),
-    'S.browser_fallback_url=' + encodeURIComponent(fallback.href),
-  ];
-  document.querySelectorAll('[data-add-contact]').forEach(link => {
-    link.href = 'intent:#Intent;' + parts.join(';') + ';end';
-  });
-}
-const contactDialer = document.getElementById('contactDialer');
-if (dialerFallbackVisit) {
-  if (typeof contactDialer.showModal === 'function') contactDialer.showModal();
-  else document.querySelector('[data-add-contact]')?.focus();
-}
-document.getElementById('closeContactDialer').addEventListener('click', () => contactDialer.close());
