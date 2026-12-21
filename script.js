@@ -112,3 +112,24 @@ if ('serviceWorker' in navigator) {
       .catch(error => console.warn('Offline support could not be initialized:', error));
   }, { once: true });
 }
+
+// A user-tapped Android Chrome intent asks the Contacts app to show its editor.
+// Chrome resolves only BROWSABLE handlers; its standard fallback opens the cached
+// vCard if that device has no eligible editor. No contact is written by this site.
+const androidChrome = /Android/i.test(navigator.userAgent)
+  && /(?:Chrome|Chromium)\//i.test(navigator.userAgent)
+  && !/; wv\)|\bwv\b/i.test(navigator.userAgent);
+if (androidChrome) {
+  document.querySelectorAll('[data-contact-card]').forEach(link => {
+    const fallback = new URL(link.getAttribute('href'), document.baseURI).href;
+    const parts = [
+      'action=android.intent.action.INSERT',
+      'type=vnd.android.cursor.dir/contact',
+      'S.name=' + encodeURIComponent('Othmane Elmsiah'),
+      'S.phone=' + encodeURIComponent('+212671862817'),
+      'S.browser_fallback_url=' + encodeURIComponent(fallback),
+    ];
+    link.href = 'intent:#Intent;' + parts.join(';') + ';end';
+    link.removeAttribute('type');
+  });
+}

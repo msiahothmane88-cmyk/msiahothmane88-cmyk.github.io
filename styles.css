@@ -477,3 +477,18 @@ footer h2 { font-weight: 500; font-size: clamp(2rem,5vw,4rem); line-height: 1.2;
  .hero-bottom .social-links { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); width: 290px; }
  .hero-bottom .contact-btn { padding: 10px 12px; font-size: .7rem; }
 }
+
+/* First-party WhatsApp SVG: retain its square viewBox and brand-green paths. */
+.whatsapp-brand-icon {
+  display: block;
+  width: 19px;
+  height: 19px;
+  min-width: 19px;
+  min-height: 19px;
+  flex: 0 0 19px;
+  object-fit: contain;
+  object-position: center;
+  align-self: center;
+  aspect-ratio: 1 / 1;
+  transform: none;
+}

@@ -1,5 +1,5 @@
 /* A versioned, self-contained offline snapshot. Bump VERSION when site files change. */
-const VERSION = '2026-12-21-pwa-2';
+const VERSION = '2026-12-21-pwa-3';
 const PREFIX = 'othmane-nfc-';
 const CACHE = PREFIX + VERSION;
 const ROOT = new URL('./', self.location.href);
@@ -8,6 +8,7 @@ const ASSETS = [
   './othmane-elmsiah.vcf',
   './assets/kanit-300.woff2', './assets/kanit-500.woff2', './assets/kanit-900.woff2',
   './assets/geist-latin.woff2', './assets/othmane-avatar.webp', './assets/othmane-avatar.png',
+  './assets/whatsapp-official.svg',
   './assets/icon-192.png', './assets/icon-512.png', './assets/apple-touch-icon.png',
   './assets/Kanit-OFL.txt', './assets/Geist-OFL.txt',
 ];
