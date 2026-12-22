@@ -107,50 +107,6 @@ if ('serviceWorker' in navigator) {
   }, { once: true });
 }
 
-// The head remains the V1 portrait. Only the two separately clipped original iris
-// textures move, over sclera layers; animated lids close inside the eye masks.
-const avatarFloat=document.querySelector('.avatar-float');
-const irises=[...document.querySelectorAll('.iris')];
-const eyelids=[...document.querySelectorAll('.eye-open')];
-let eyeFrame=0, gaze={x:0,y:0}, gazeTarget={x:0,y:0}, touchReset, blinkTimer;
-avatarFloat.classList.add('eyes-ready');
-function animateGaze(){
- gaze.x+=(gazeTarget.x-gaze.x)*.16;gaze.y+=(gazeTarget.y-gaze.y)*.16;
- irises.forEach(iris=>iris.setAttribute('transform',`translate(${gaze.x.toFixed(3)} ${gaze.y.toFixed(3)})`));
- if(Math.abs(gaze.x-gazeTarget.x)+Math.abs(gaze.y-gazeTarget.y)>.015)eyeFrame=requestAnimationFrame(animateGaze);else eyeFrame=0;
-}
-function setGaze(x,y){gazeTarget={x,y};if(!eyeFrame)eyeFrame=requestAnimationFrame(animateGaze);}
-function neutralEyes(){clearTimeout(touchReset);setGaze(0,0);}
-window.addEventListener('pointermove',event=>{
- if(motionPreference.matches||document.hidden)return;
- const rect=avatarFloat.getBoundingClientRect();if(rect.bottom<0||rect.top>innerHeight)return;
- if(event.pointerType!=='mouse'&&event.buttons===0)return;
- const originX=rect.left+rect.width*.5,originY=rect.top+rect.height*.465;
- setGaze(Math.max(-5,Math.min(5,(event.clientX-originX)/Math.max(1,innerWidth*.32)*5)),Math.max(-2.6,Math.min(2.6,(event.clientY-originY)/Math.max(1,innerHeight*.3)*2.6)));
-},{passive:true});
-window.addEventListener('pointerdown',event=>{
- if(event.pointerType==='mouse'||motionPreference.matches)return;
- const rect=avatarFloat.getBoundingClientRect();
- if(rect.bottom<0||rect.top>innerHeight)return;
- clearTimeout(touchReset);
- setGaze(Math.max(-5,Math.min(5,(event.clientX-(rect.left+rect.width/2))/innerWidth*10)),Math.max(-2.6,Math.min(2.6,(event.clientY-(rect.top+rect.height*.465))/innerHeight*5.2)));
- touchReset=setTimeout(neutralEyes,1800);
-},{passive:true});
-document.documentElement.addEventListener('pointerleave',neutralEyes);window.addEventListener('blur',neutralEyes);
-function scheduleBlink(){
- clearTimeout(blinkTimer);
- blinkTimer=setTimeout(()=>{
-  const rect=avatarFloat.getBoundingClientRect();
-  if(!motionPreference.matches&&!document.hidden&&rect.bottom>0&&rect.top<innerHeight){
-   eyelids.forEach(lid=>lid.animate([{transform:'scaleY(1)',offset:0},{transform:'scaleY(.025)',offset:.42},{transform:'scaleY(1)',offset:1}],{duration:190,easing:'ease-in-out'}));
-  }
-  scheduleBlink();
- },3500+Math.random()*3000);
-}
-scheduleBlink();
-motionPreference.addEventListener('change',()=>{
- neutralEyes();eyelids.forEach(lid=>lid.getAnimations().forEach(animation=>animation.cancel()));
-});
 // No video fetch or caching on startup. Native controls initiate network playback.
 const demoVideo=document.getElementById('signbridge-video');
 const videoStatus=document.getElementById('video-status');

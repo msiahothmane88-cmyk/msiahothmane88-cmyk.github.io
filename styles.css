@@ -511,14 +511,6 @@ html[lang="fr"] .hero-title { font-size: clamp(1.3rem,7vw,8rem); }
  html[lang="fr"] .contact-btn { letter-spacing: .035em; }
  html[lang="fr"] .hero-tagline { max-width: 310px; }
 }
-/* One float transform keeps the source portrait and eye layers registered. */
-.avatar-float { position: relative; animation: portrait-float 3s ease-in-out infinite; }
-.hero-portrait-inner img { animation: none; }
-.avatar-eyes { display: none; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.eyes-ready .avatar-eyes { display: block; }
-.eye-open { transform-box: view-box; }
-.left-eye-open { transform-origin: 355px 420px; }
-.right-eye-open { transform-origin: 548px 423px; }
 /* A quiet project treatment extends the existing blue and graphite identity. */
 .signbridge-section { padding: 0 20px 72px; }
 .signbridge-panel { max-width: 1440px; margin: auto; padding: clamp(24px,5vw,64px); border: 1px solid #718ba33b; border-radius: 36px; background: radial-gradient(ellipse at 0 0,#233a5140,transparent 65%),#101215; }
@@ -536,7 +528,6 @@ html[lang="fr"] .hero-title { font-size: clamp(1.3rem,7vw,8rem); }
 .video-status { padding-top: 0; color: #c8ddf1; }
 @media(min-width:900px) { .signbridge-section { padding: 0 40px 80px; } .signbridge-panel { border-radius: 48px; } }
 @media(max-width:359px) { .player-topline { padding: 14px; font-size: .7rem; } .player-format { display: none; } html[lang="fr"] .hero-bottom .contact-btn { font-size: .65rem; } }
-@media(prefers-reduced-motion:reduce) { .avatar-float { animation: none; } .eyes-ready .avatar-eyes { display: none; } }
 .video-stage { position: relative; }
 .video-play { display: none; position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); align-items: center; justify-content: center; gap: 12px; min-height: 56px; padding: 14px 24px; border: 1px solid #b3d4f799; border-radius: 999px; background: #0d1e32e8; color: #e3effb; box-shadow: inset 0 1px #ffffff30,0 8px 30px #0005; backdrop-filter: blur(12px); font: inherit; font-size: .875rem; cursor: pointer; white-space: nowrap; transition: background .2s,box-shadow .2s; }
 .motion-ready .video-play { display: inline-flex; }
