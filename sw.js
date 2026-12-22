@@ -1,13 +1,13 @@
 /* A versioned, self-contained offline snapshot. Bump VERSION when site files change. */
-const VERSION = '2026-12-21-pwa-5';
+const VERSION = '2026-12-22-pwa-6';
 const PREFIX = 'othmane-nfc-';
 const CACHE = PREFIX + VERSION;
 const ROOT = new URL('./', self.location.href);
 const ASSETS = [
-  './', './index.html', './styles.css', './script.js', './manifest.webmanifest',
+  './', './index.html', './styles.css', './script.js', './i18n.js', './manifest.webmanifest',
   './assets/kanit-300.woff2', './assets/kanit-500.woff2', './assets/kanit-900.woff2',
   './assets/geist-latin.woff2', './assets/othmane-avatar.webp', './assets/othmane-avatar.png',
-  './assets/whatsapp-official.svg',
+  './assets/whatsapp-official.svg', './assets/signbridge-poster.jpg',
   './assets/icon-192.png', './assets/icon-512.png', './assets/apple-touch-icon.png',
   './assets/Kanit-OFL.txt', './assets/Geist-OFL.txt',
 ];

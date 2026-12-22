@@ -17,7 +17,7 @@
   <meta property="og:description" content="Connect with Othmane on LinkedIn and explore 2Frames." />
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
   <main id="main" style="background-color: #0C0C0C; overflow-x: clip;">
 
     <!-- ===== HERO SECTION ===== -->
@@ -25,29 +25,41 @@
       <div class="hero-inner">
         <div class="fade-in" style="--fade-y: -20px;" data-delay="0">
           <nav class="navbar" aria-label="Main navigation">
-            <a href="#about">About</a>
-            <a href="#focus">Focus</a>
+            <div class="nav-links"><a href="#about" data-i18n="aboutNav">About</a>
+            <a href="#focus" data-i18n="focusNav">Focus</a>
             <a href="https://2frames.agency/" target="_blank" rel="noopener noreferrer">2Frames ↗</a>
-            <a href="#contact">Contact</a>
+            <a href="#contact" data-i18n="contactNav">Contact</a>
+            </div><div class="language-switch" role="group" aria-label="Language / Langue"><button type="button" data-language="en" aria-pressed="true" lang="en" aria-label="English">EN</button><span aria-hidden="true">/</span><button type="button" data-language="fr" aria-pressed="false" lang="fr" aria-label="Français">FR</button></div>
           </nav>
         </div>
 
         <div class="hero-title-wrap fade-in" style="--fade-y: 40px;" data-delay="150">
-          <h1 class="hero-title hero-heading">Hi, I’m Othmane</h1>
+          <h1 class="hero-title hero-heading" data-i18n="hero">Hi, I’m Othmane</h1>
         </div>
 
       <div class="hero-portrait-wrap" id="magnetWrap">
         <div class="fade-in" style="--fade-y: 30px;" data-delay="600">
-          <div class="hero-portrait-inner" id="magnetInner"><picture><source srcset="./assets/othmane-avatar.webp" type="image/webp" /><img src="./assets/othmane-avatar.png" alt="Stylized portrait of Othmane" width="900" height="900" fetchpriority="high" decoding="async" /></picture></div>
+          <div class="hero-portrait-inner" id="magnetInner"><div class="avatar-float"><picture><source srcset="./assets/othmane-avatar.webp" type="image/webp" /><img src="./assets/othmane-avatar.png" alt="Stylized portrait of Othmane" width="900" height="900" fetchpriority="high" decoding="async" /></picture><svg class="avatar-eyes" viewBox="0 0 900 900" aria-hidden="true" focusable="false">
+<defs>
+ <path id="left-eye-shape" d="M309 427 Q351 391 402 426 Q355 444 309 427Z"/>
+ <path id="right-eye-shape" d="M501 426 Q547 396 588 430 Q546 446 501 426Z"/>
+ <clipPath id="left-eye-clip"><use href="#left-eye-shape"/></clipPath><clipPath id="right-eye-clip"><use href="#right-eye-shape"/></clipPath>
+ <clipPath id="left-iris-clip"><circle cx="355" cy="419" r="18.6"/></clipPath><clipPath id="right-iris-clip"><circle cx="548" cy="421" r="18.2"/></clipPath>
+ <radialGradient id="eye-white"><stop offset="0" stop-color="#e9d3c4"/><stop offset=".65" stop-color="#d1b4a1"/><stop offset="1" stop-color="#9b6553"/></radialGradient>
+ <linearGradient id="lid-skin" x2="0" y2="1"><stop stop-color="#c57e5b"/><stop offset=".5" stop-color="#dc956e"/><stop offset="1" stop-color="#bd7759"/></linearGradient>
+</defs>
+<g clip-path="url(#left-eye-clip)"><use href="#left-eye-shape" fill="url(#lid-skin)"/><path d="M309 427 Q354 439 402 426" fill="none" stroke="#734533" stroke-width="2"/><g class="eye-open left-eye-open"><use href="#left-eye-shape" fill="url(#eye-white)"/><g class="iris" data-eye="left"><image href="./assets/othmane-avatar.webp" width="900" height="900" clip-path="url(#left-iris-clip)"/></g></g></g>
+<g clip-path="url(#right-eye-clip)"><use href="#right-eye-shape" fill="url(#lid-skin)"/><path d="M501 426 Q545 440 588 430" fill="none" stroke="#734533" stroke-width="2"/><g class="eye-open right-eye-open"><use href="#right-eye-shape" fill="url(#eye-white)"/><g class="iris" data-eye="right"><image href="./assets/othmane-avatar.webp" width="900" height="900" clip-path="url(#right-iris-clip)"/></g></g></g>
+</svg></div></div>
         </div>
       </div>
 
         <div class="hero-bottom">
           <div class="fade-in" style="--fade-y: 20px;" data-delay="350">
-            <p class="hero-tagline">AI, Robotics &amp; Intelligent Systems</p>
+            <p class="hero-tagline" data-i18n="description">AI, Robotics &amp; Intelligent Systems</p>
           </div>
           <div class="fade-in" style="--fade-y: 20px;" data-delay="500">
-            <div class="social-links" aria-label="Connect with Othmane"><a href="tel:+212671862817" class="contact-btn" data-call><svg class="button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.18 2A19.8 19.8 0 0 1 11.19 18a19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 3.3 2 2 0 0 1 4.09 1h3a2 2 0 0 1 2 1.72c.13.96.37 1.9.7 2.8a2 2 0 0 1-.45 2.11L8.07 8.9a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.33 1.84.57 2.8.7A2 2 0 0 1 22 16.9Z"/></svg><span>CALL ME</span></a><a href="https://wa.me/212671862817?text=Hi%20Othmane%21" class="contact-btn" target="_blank" rel="noopener noreferrer"><img class="button-icon whatsapp-brand-icon" src="./assets/whatsapp-official.svg" width="19" height="19" alt="" aria-hidden="true" /><span>WhatsApp</span></a><a href="https://www.linkedin.com/in/othmane-elmsiah-22130a252/" class="contact-btn secondary" target="_blank" rel="noopener noreferrer"><svg class="button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 10v7m0-10v.01M11 17v-7m0 3c0-4 6-4 6 0v4"/></svg><span>LinkedIn</span></a><a href="https://2frames.agency/" class="contact-btn secondary" target="_blank" rel="noopener noreferrer"><svg class="button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="12" height="12" rx="2"/><path d="M9 16v4h12V8h-6"/></svg><span>2Frames</span></a></div>
+            <div class="social-links" aria-label="Connect with Othmane"><a href="tel:+212671862817" class="contact-btn" data-call><svg class="button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.18 2A19.8 19.8 0 0 1 11.19 18a19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 3.3 2 2 0 0 1 4.09 1h3a2 2 0 0 1 2 1.72c.13.96.37 1.9.7 2.8a2 2 0 0 1-.45 2.11L8.07 8.9a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.33 1.84.57 2.8.7A2 2 0 0 1 22 16.9Z"/></svg><span data-i18n="call">CALL ME</span></a><a href="https://wa.me/212671862817?text=Hi%20Othmane%21" class="contact-btn" target="_blank" rel="noopener noreferrer"><img class="button-icon whatsapp-brand-icon" src="./assets/whatsapp-official.svg" width="19" height="19" alt="" aria-hidden="true" /><span>WhatsApp</span></a><a href="https://www.linkedin.com/in/othmane-elmsiah-22130a252/" class="contact-btn secondary" target="_blank" rel="noopener noreferrer"><svg class="button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 10v7m0-10v.01M11 17v-7m0 3c0-4 6-4 6 0v4"/></svg><span>LinkedIn</span></a><a href="https://2frames.agency/" class="contact-btn secondary" target="_blank" rel="noopener noreferrer"><svg class="button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="12" height="12" rx="2"/><path d="M9 16v4h12V8h-6"/></svg><span>2Frames</span></a></div>
           </div>
         </div>
       </div>
@@ -72,12 +84,12 @@
       <div class="about-content">
         <div class="about-inner">
           <div class="fade-in" style="--fade-y: 40px;" data-delay="0">
-            <h2 class="about-heading hero-heading">About me</h2>
+            <h2 class="about-heading hero-heading" data-i18n="about">About me</h2>
           </div>
-          <p class="about-text" id="animatedText">My focus is AI, robotics and intelligent systems — where software meets the physical world. Connect with me on LinkedIn, or discover 2Frames.</p>
+          <p class="about-text" id="animatedText" data-i18n="bio">My focus is AI, robotics and intelligent systems — where software meets the physical world. Connect with me on LinkedIn, or discover 2Frames.</p>
         </div>
         <div class="fade-in" style="--fade-y: 20px;" data-delay="300">
-          <div class="social-links" aria-label="Connect with Othmane"><a href="tel:+212671862817" class="contact-btn" data-call><svg class="button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.18 2A19.8 19.8 0 0 1 11.19 18a19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 3.3 2 2 0 0 1 4.09 1h3a2 2 0 0 1 2 1.72c.13.96.37 1.9.7 2.8a2 2 0 0 1-.45 2.11L8.07 8.9a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.33 1.84.57 2.8.7A2 2 0 0 1 22 16.9Z"/></svg><span>CALL ME</span></a><a href="https://wa.me/212671862817?text=Hi%20Othmane%21" class="contact-btn" target="_blank" rel="noopener noreferrer"><img class="button-icon whatsapp-brand-icon" src="./assets/whatsapp-official.svg" width="19" height="19" alt="" aria-hidden="true" /><span>WhatsApp</span></a><a href="https://www.linkedin.com/in/othmane-elmsiah-22130a252/" class="contact-btn secondary" target="_blank" rel="noopener noreferrer"><svg class="button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 10v7m0-10v.01M11 17v-7m0 3c0-4 6-4 6 0v4"/></svg><span>LinkedIn</span></a><a href="https://2frames.agency/" class="contact-btn secondary" target="_blank" rel="noopener noreferrer"><svg class="button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="12" height="12" rx="2"/><path d="M9 16v4h12V8h-6"/></svg><span>2Frames</span></a></div>
+          <div class="social-links" aria-label="Connect with Othmane"><a href="tel:+212671862817" class="contact-btn" data-call><svg class="button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.18 2A19.8 19.8 0 0 1 11.19 18a19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 3.3 2 2 0 0 1 4.09 1h3a2 2 0 0 1 2 1.72c.13.96.37 1.9.7 2.8a2 2 0 0 1-.45 2.11L8.07 8.9a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.33 1.84.57 2.8.7A2 2 0 0 1 22 16.9Z"/></svg><span data-i18n="call">CALL ME</span></a><a href="https://wa.me/212671862817?text=Hi%20Othmane%21" class="contact-btn" target="_blank" rel="noopener noreferrer"><img class="button-icon whatsapp-brand-icon" src="./assets/whatsapp-official.svg" width="19" height="19" alt="" aria-hidden="true" /><span>WhatsApp</span></a><a href="https://www.linkedin.com/in/othmane-elmsiah-22130a252/" class="contact-btn secondary" target="_blank" rel="noopener noreferrer"><svg class="button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 10v7m0-10v.01M11 17v-7m0 3c0-4 6-4 6 0v4"/></svg><span>LinkedIn</span></a><a href="https://2frames.agency/" class="contact-btn secondary" target="_blank" rel="noopener noreferrer"><svg class="button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="12" height="12" rx="2"/><path d="M9 16v4h12V8h-6"/></svg><span>2Frames</span></a></div>
         </div>
       </div>
     </section>
@@ -86,10 +98,10 @@
     <section class="projects-section" id="focus">
       <div class="projects-heading-wrap">
         <div class="fade-in" style="--fade-y: 40px;" data-delay="0">
-          <h2 class="projects-heading hero-heading">My focus</h2>
+          <h2 class="projects-heading hero-heading" data-i18n="focus">My focus</h2>
         </div>
       </div>
-      <div id="projectCards"><div class="project-card-container"><article class="project-card" style="top:0px" data-project-index="0"><div class="project-card-header"><span class="project-card-number" aria-hidden="true">01</span><div class="project-card-info"><span class="project-card-category">Area of interest / 01</span><h3 class="project-card-name">Artificial intelligence</h3></div></div><p class="project-card-copy">Learning, perception and the possibilities of machine intelligence.</p><div class="card-line" aria-hidden="true"></div></article></div><div class="project-card-container"><article class="project-card" style="top:16px" data-project-index="1"><div class="project-card-header"><span class="project-card-number" aria-hidden="true">02</span><div class="project-card-info"><span class="project-card-category">Area of interest / 02</span><h3 class="project-card-name">Robotics</h3></div></div><p class="project-card-copy">The intersection of software, movement and the physical world.</p><div class="card-line" aria-hidden="true"></div></article></div><div class="project-card-container"><article class="project-card" style="top:32px" data-project-index="2"><div class="project-card-header"><span class="project-card-number" aria-hidden="true">03</span><div class="project-card-info"><span class="project-card-category">Area of interest / 03</span><h3 class="project-card-name">Intelligent systems</h3></div></div><p class="project-card-copy">Connecting perception, reasoning and action.</p><div class="card-line" aria-hidden="true"></div></article></div></div>
+      <div id="projectCards"><div class="project-card-container"><article class="project-card" style="top:0px" data-project-index="0"><div class="project-card-header"><span class="project-card-number" aria-hidden="true">01</span><div class="project-card-info"><span class="project-card-category" data-i18n="area1">Area of interest / 01</span><h3 class="project-card-name" data-i18n="ai">Artificial intelligence</h3></div></div><p class="project-card-copy" data-i18n="aiCopy">Learning, perception and the possibilities of machine intelligence.</p><div class="card-line" aria-hidden="true"></div></article></div><div class="project-card-container"><article class="project-card" style="top:16px" data-project-index="1"><div class="project-card-header"><span class="project-card-number" aria-hidden="true">02</span><div class="project-card-info"><span class="project-card-category" data-i18n="area2">Area of interest / 02</span><h3 class="project-card-name" data-i18n="robotics">Robotics</h3></div></div><p class="project-card-copy" data-i18n="roboticsCopy">The intersection of software, movement and the physical world.</p><div class="card-line" aria-hidden="true"></div></article></div><div class="project-card-container"><article class="project-card" style="top:32px" data-project-index="2"><div class="project-card-header"><span class="project-card-number" aria-hidden="true">03</span><div class="project-card-info"><span class="project-card-category" data-i18n="area3">Area of interest / 03</span><h3 class="project-card-name" data-i18n="systems">Intelligent systems</h3></div></div><p class="project-card-copy" data-i18n="systemsCopy">Connecting perception, reasoning and action.</p><div class="card-line" aria-hidden="true"></div></article></div></div>
     </section>
 
     <section class="frames-section" id="twoframes" aria-labelledby="frames-heading">
@@ -97,23 +109,23 @@
         <div class="frames-grid" aria-hidden="true"></div>
         <div class="frames-topline fade-in">
           <a class="frames-logo" href="https://2frames.agency/" target="_blank" rel="noopener noreferrer" aria-label="2Frames official website"><span>2</span>frames.</a>
-          <span class="frames-location">Creative agency · Morocco</span>
+          <span class="frames-location" data-i18n="location">Creative agency · Morocco</span>
         </div>
         <div class="frames-body">
           <div class="frames-intro fade-in" data-delay="100">
-            <p class="frames-eyebrow">Strategy. Creation. Technology.</p>
-            <h2 id="frames-heading" lang="fr">Des idées claires.<br /><span>Un impact réel.</span></h2>
-            <p class="frames-description">A creative agency in Morocco bringing strategy, creation and technology together for brands — from digital presence and content to advertising and AI automation.</p>
-            <a class="frames-explore" href="https://2frames.agency/" target="_blank" rel="noopener noreferrer"><span>Explore 2Frames</span><span class="frames-explore-arrow" aria-hidden="true">↗</span></a>
+            <p class="frames-eyebrow" data-i18n="strategy">Strategy. Creation. Technology.</p>
+            <h2 id="frames-heading"><span class="frames-line-one" data-i18n="framesLine1">Clear ideas.</span><br /><span data-i18n="framesLine2">Real impact.</span></h2>
+            <p class="frames-description" data-i18n="framesDescription">A creative agency in Morocco bringing strategy, creation and technology together for brands — from digital presence and content to advertising and AI automation.</p>
+            <a class="frames-explore" href="https://2frames.agency/" target="_blank" rel="noopener noreferrer"><span data-i18n="explore">Explore 2Frames</span><span class="frames-explore-arrow" aria-hidden="true">↗</span></a>
           </div>
           <div class="frames-services fade-in" data-delay="200">
-            <p class="frames-eyebrow">What they do</p>
+            <p class="frames-eyebrow" data-i18n="services">What they do</p>
             <ul aria-label="2Frames services">
-              <li><span>01</span>Social media strategy &amp; management</li>
-              <li><span>02</span>Advertising</li>
-              <li><span>03</span>Website creation</li>
-              <li><span>04</span>Video editing</li>
-              <li><span>05</span>AI automation</li>
+              <li><span>01</span><b data-i18n="social">Social media strategy &amp; management</b></li>
+              <li><span>02</span><b data-i18n="ads">Advertising</b></li>
+              <li><span>03</span><b data-i18n="web">Website creation</b></li>
+              <li><span>04</span><b data-i18n="video">Video editing</b></li>
+              <li><span>05</span><b data-i18n="automation">AI automation</b></li>
             </ul>
           </div>
         </div>
@@ -121,10 +133,31 @@
       </div>
     </section>
 
+    <section class="signbridge-section" id="signbridge" aria-labelledby="signbridge-heading">
+      <div class="signbridge-panel">
+        <div class="signbridge-intro fade-in">
+          <p class="frames-eyebrow" data-i18n="project">Featured project / Accessibility</p>
+          <h2 id="signbridge-heading" class="hero-heading">SignBridge <span>AI</span></h2>
+          <p class="project-award"><span aria-hidden="true">✦</span><span data-i18n="award">2nd Prize — CNIORI 2026, Casablanca, Morocco.</span></p>
+          <p class="signbridge-copy" data-i18n="projectCopy">SignBridge AI explores AI-powered sign language recognition to help bridge communication gaps. Its objective: make everyday interactions more accessible and inclusive for deaf and hard-of-hearing people.</p>
+        </div>
+        <figure class="demo-player fade-in" data-delay="100">
+          <div class="player-topline"><span class="player-dot" aria-hidden="true"></span><span data-i18n="watch">Project demonstration</span><span class="player-format">HD / 720p</span></div>
+          <div class="video-stage"><video id="signbridge-video" controls playsinline preload="none" poster="./assets/signbridge-poster.jpg" aria-label="SignBridge AI project demonstration" aria-describedby="video-hint video-status" width="1280" height="720">
+            <source src="./assets/signbridge-demo.mp4" type="video/mp4" />
+            <p data-i18n="videoFallback">Your browser cannot play this video.</p>
+          </video><button class="video-play" type="button"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="m8 4 13 8-13 8Z"/></svg><span data-i18n="playDemo">Play demo</span></button></div>
+          <figcaption id="video-hint" data-i18n="playerHint">Press play to watch · 1 min 32 sec · Video available online</figcaption>
+          <p id="video-status" class="video-status" role="status" hidden></p>
+        </figure>
+      </div>
+    </section>
+
   </main>
 
-  <footer id="contact"><div class="footer-top"><h2>Let’s connect.</h2><div class="social-links" aria-label="Connect with Othmane"><a href="tel:+212671862817" class="contact-btn" data-call><svg class="button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.18 2A19.8 19.8 0 0 1 11.19 18a19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 3.3 2 2 0 0 1 4.09 1h3a2 2 0 0 1 2 1.72c.13.96.37 1.9.7 2.8a2 2 0 0 1-.45 2.11L8.07 8.9a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.33 1.84.57 2.8.7A2 2 0 0 1 22 16.9Z"/></svg><span>CALL ME</span></a><a href="https://wa.me/212671862817?text=Hi%20Othmane%21" class="contact-btn" target="_blank" rel="noopener noreferrer"><img class="button-icon whatsapp-brand-icon" src="./assets/whatsapp-official.svg" width="19" height="19" alt="" aria-hidden="true" /><span>WhatsApp</span></a><a href="https://www.linkedin.com/in/othmane-elmsiah-22130a252/" class="contact-btn secondary" target="_blank" rel="noopener noreferrer"><svg class="button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 10v7m0-10v.01M11 17v-7m0 3c0-4 6-4 6 0v4"/></svg><span>LinkedIn</span></a><a href="https://2frames.agency/" class="contact-btn secondary" target="_blank" rel="noopener noreferrer"><svg class="button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="12" height="12" rx="2"/><path d="M9 16v4h12V8h-6"/></svg><span>2Frames</span></a></div></div><div class="footer-meta"><span>Othmane</span><a href="#main">Back to top ↑</a></div></footer>
+  <footer id="contact"><div class="footer-top"><h2 data-i18n="connect">Let’s connect.</h2><div class="social-links" aria-label="Connect with Othmane"><a href="tel:+212671862817" class="contact-btn" data-call><svg class="button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.18 2A19.8 19.8 0 0 1 11.19 18a19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 3.3 2 2 0 0 1 4.09 1h3a2 2 0 0 1 2 1.72c.13.96.37 1.9.7 2.8a2 2 0 0 1-.45 2.11L8.07 8.9a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.33 1.84.57 2.8.7A2 2 0 0 1 22 16.9Z"/></svg><span data-i18n="call">CALL ME</span></a><a href="https://wa.me/212671862817?text=Hi%20Othmane%21" class="contact-btn" target="_blank" rel="noopener noreferrer"><img class="button-icon whatsapp-brand-icon" src="./assets/whatsapp-official.svg" width="19" height="19" alt="" aria-hidden="true" /><span>WhatsApp</span></a><a href="https://www.linkedin.com/in/othmane-elmsiah-22130a252/" class="contact-btn secondary" target="_blank" rel="noopener noreferrer"><svg class="button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 10v7m0-10v.01M11 17v-7m0 3c0-4 6-4 6 0v4"/></svg><span>LinkedIn</span></a><a href="https://2frames.agency/" class="contact-btn secondary" target="_blank" rel="noopener noreferrer"><svg class="button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="12" height="12" rx="2"/><path d="M9 16v4h12V8h-6"/></svg><span>2Frames</span></a></div></div><div class="footer-meta"><span>Othmane</span><a href="#main" data-i18n="top">Back to top ↑</a></div></footer>
 
+  <script src="./i18n.js" defer></script>
   <script src="./script.js" defer></script>
 </body>
 </html>
